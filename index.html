@@ -187,7 +187,7 @@ const P=[{"id":0,"name":"boAt Airdopes 141 Bluetooth Earbuds","cat":"bluetooth-e
 {"id":44,"name":"Nexora Galaxy Art Laptop Skin","cat":"laptop-skins","desc":"Scratch-resistant vinyl skin with a vibrant galaxy design and easy repositioning.","price":649,"mrp":1199,"img":"photo-1531297484001-80022131f5a1"},
 {"id":45,"name":"Nexora Minimal Marble Laptop Skin","cat":"laptop-skins","desc":"Elegant marble-style laptop skin with a smooth matte finish and precise cut-outs.","price":549,"mrp":999,"img":"photo-1545239351-1141bd82e8a6"}];
 const $=s=>document.querySelector(s),rs=n=>'₹'+n.toLocaleString('en-IN'),nice=s=>s.replace(/-/g,' ').replace(/\b\w/g,c=>c.toUpperCase());
-let cat='all',cart={};try{cart=JSON.parse(localStorage.cart||'{}')}catch(e){}
+let cat='laptop-skins',cart={};try{cart=JSON.parse(localStorage.cart||'{}')}catch(e){}
 const src=p=>`https://images.unsplash.com/${p.img}?auto=format&fit=crop&w=600&q=75`,price=p=>`<b>${rs(p.price)}</b>${p.mrp>p.price?`<s>${rs(p.mrp)}</s>`:''}`;
 const promoCarousel=$('#promoCarousel'),promoSlides=[...document.querySelectorAll('.promo-slide')],reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
 let promoIndex=0,promoTimer;
