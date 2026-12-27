@@ -218,7 +218,11 @@ document.addEventListener('visibilitychange',startPromo);
 reducedMotion.addEventListener('change',startPromo);
 function draw(){
  let q=$('#q').value.toLowerCase(),l=P.filter(p=>(cat=='all'||p.cat==cat)&&p.name.toLowerCase().includes(q));
- if($('#sort').value)l.sort((a,b)=>($('#sort').value=='lo'?1:-1)*(a.price-b.price));
+ const sort=$('#sort').value;
+ if(cat=='all')l.sort((a,b)=>{
+  const laptopFirst=Number(b.cat==='laptop-skins')-Number(a.cat==='laptop-skins');
+  return laptopFirst||(sort? (sort=='lo'?1:-1)*(a.price-b.price):0)});
+ else if(sort)l.sort((a,b)=>(sort=='lo'?1:-1)*(a.price-b.price));
  $('#cats').innerHTML=['all',...new Set(P.map(p=>p.cat))].map(c=>`<button data-c="${c}" class="${c==cat?'on':''}">${nice(c)}</button>`).join('');
  $('#grid').innerHTML=l.map((p,i)=>`<div class="card" style="--i:${i}"><img src="${src(p)}" alt="${p.name}" loading="lazy" decoding="async" data-v="${p.id}"><h3 data-v="${p.id}">${p.name}</h3><div>${price(p)}</div><button data-a="${p.id}">Add to cart</button></div>`).join('')||'<p>No products found.</p>';
  count()}
