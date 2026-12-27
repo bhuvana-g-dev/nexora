@@ -33,6 +33,17 @@ header input{width:min(32vw,360px)}
 .hero:after{position:absolute;top:-180px;right:8%;width:380px;height:380px;border:1px solid #ffffff1a;border-radius:50%;box-shadow:0 0 0 44px #ffffff09,0 0 0 88px #ffffff06;content:"";animation:drift 12s ease-in-out infinite alternate}
 .hero h1{position:relative;z-index:1;font-size:clamp(30px,5vw,52px);line-height:1.08;animation:rise-in .65s both}
 .hero p{position:relative;z-index:1;margin-top:12px;color:#e5e7eb;animation:rise-in .65s .1s both}
+.shop-showcase{max-width:1380px;margin:-28px auto 0;padding:0 5%;position:relative;z-index:2;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.shop-card{background:#fff;border:1px solid #e5e7eb;border-radius:16px;padding:18px;box-shadow:0 14px 34px #11182712}
+.shop-card h2{font-size:20px;line-height:1.2;margin-bottom:14px}
+.shop-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.shop-grid button{min-height:0;height:auto;padding:0;border:0;background:none;border-radius:10px;overflow:hidden;color:var(--ink);text-align:left;box-shadow:none}
+.shop-grid button:hover{background:none;box-shadow:none;transform:none}
+.shop-grid img{aspect-ratio:1.12;display:block;border-radius:9px;transition:transform .25s}
+.shop-grid button:hover img{transform:scale(1.035)}
+.shop-grid span{display:block;padding:7px 2px 2px;font-size:12px;font-weight:700;line-height:1.25}
+.shop-card>.shop-link{min-height:38px;margin-top:12px;padding:7px 0;background:none;color:#4050e0;box-shadow:none}
+.shop-card>.shop-link:hover{background:none;box-shadow:none;text-decoration:underline}
 main{max-width:1380px;margin:auto;padding:32px 5%}
 .bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
 .bar:first-child{flex-wrap:nowrap;overflow-x:auto;padding:2px 2px 10px;scrollbar-width:thin}
@@ -62,6 +73,7 @@ footer{text-align:center;padding:30px;color:var(--muted)}
 @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
 @keyframes drift{to{transform:translate(-22px,18px) rotate(10deg)}}
 @media(max-width:900px){.promo-carousel{margin-right:4%;margin-left:4%}.hero{padding:48px 5%}main{padding:28px 4%}}
+@media(max-width:900px){.shop-showcase{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:-16px}}
 @media(max-width:600px){
  header{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;padding:10px 4%}
  header b{font-size:18px}header input{grid-column:1/-1;grid-row:2;width:100%}
@@ -77,6 +89,12 @@ footer{text-align:center;padding:30px;color:var(--muted)}
  .promo-controls{right:14px;bottom:12px}
  .hero{margin-top:16px;padding:38px 5%}
  .hero:after{right:-200px}
+ .shop-showcase{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:0 4%;margin-top:10px}
+ .shop-card{padding:12px;border-radius:13px}
+ .shop-card h2{font-size:16px;margin-bottom:10px}
+ .shop-grid{gap:6px}
+ .shop-grid span{font-size:10px;padding-top:5px}
+ .shop-card>.shop-link{width:100%;margin-top:8px;font-size:13px}
  main{padding:24px 4%}
  .bar{margin-bottom:16px}
  #sort{width:100%}
@@ -118,6 +136,48 @@ footer{text-align:center;padding:30px;color:var(--muted)}
 </div>
 </section>
 <section class="hero"><h1>Sound, style and smart tech</h1><p>Earbuds, headphones, smartwatches, phones and accessories.</p></section>
+<section class="shop-showcase" aria-label="Popular shopping sections">
+<article class="shop-card">
+<h2>Upgrade your sound</h2>
+<div class="shop-grid">
+<button data-c="bluetooth-earbuds" aria-label="Shop Bluetooth earbuds"><img src="https://images.unsplash.com/photo-1606220588913-b3aacb4d2f46?auto=format&amp;fit=crop&amp;w=300&amp;q=75" alt="Wireless earbuds" loading="lazy"><span>Earbuds</span></button>
+<button data-c="bluetooth-headphones" aria-label="Shop Bluetooth headphones"><img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&amp;fit=crop&amp;w=300&amp;q=75" alt="Wireless headphones" loading="lazy"><span>Headphones</span></button>
+<button data-c="bluetooth-speakers" aria-label="Shop Bluetooth speakers"><img src="https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?auto=format&amp;fit=crop&amp;w=300&amp;q=75" alt="Portable speaker" loading="lazy"><span>Speakers</span></button>
+<button data-c="electronic-accessories" aria-label="Shop accessories"><img src="https://images.unsplash.com/photo-1491933382434-500287f9b54b?auto=format&amp;fit=crop&amp;w=300&amp;q=75" alt="Computer mouse" loading="lazy"><span>Accessories</span></button>
+</div>
+<button class="shop-link" data-c="all">Explore sound and tech</button>
+</article>
+<article class="shop-card">
+<h2>Top tech picks</h2>
+<div class="shop-grid">
+<button data-c="mobile-phones" aria-label="Shop mobile phones"><img src="https://images.unsplash.com/photo-1632661674596-df8be070a5c5?auto=format&amp;fit=crop&amp;w=300&amp;q=75" alt="Smartphone" loading="lazy"><span>Smartphones</span></button>
+<button data-c="smartwatches" aria-label="Shop smartwatches"><img src="https://images.unsplash.com/photo-1546868871-7041f2a55e12?auto=format&amp;fit=crop&amp;w=300&amp;q=75" alt="Smart watch" loading="lazy"><span>Smartwatches</span></button>
+<button data-c="chargers-cables" aria-label="Shop chargers and cables"><img src="https://images.unsplash.com/photo-1583863788434-e58a36330cf0?auto=format&amp;fit=crop&amp;w=300&amp;q=75" alt="Phone charger" loading="lazy"><span>Chargers</span></button>
+<button data-c="electronic-accessories" aria-label="Shop desk accessories"><img src="https://images.unsplash.com/photo-1498049794561-7780e7231661?auto=format&amp;fit=crop&amp;w=300&amp;q=75" alt="Desk stand" loading="lazy"><span>Desk gear</span></button>
+</div>
+<button class="shop-link" data-c="mobile-phones">Shop top tech</button>
+</article>
+<article class="shop-card">
+<h2>Protect and personalize</h2>
+<div class="shop-grid">
+<button data-c="phone-cases-covers" aria-label="Shop phone cases"><img src="https://images.unsplash.com/photo-1603313011101-320f26a4f6f6?auto=format&amp;fit=crop&amp;w=300&amp;q=75" alt="Phone case" loading="lazy"><span>Phone cases</span></button>
+<button data-c="screen-protectors" aria-label="Shop screen protectors"><img src="https://images.unsplash.com/photo-1580910051074-3eb694886505?auto=format&amp;fit=crop&amp;w=300&amp;q=75" alt="Screen protector" loading="lazy"><span>Screen guards</span></button>
+<button data-c="mobile-stickers" aria-label="Shop mobile stickers"><img src="https://images.unsplash.com/photo-1526738549149-8e07eca6c147?auto=format&amp;fit=crop&amp;w=300&amp;q=75" alt="Phone sticker" loading="lazy"><span>Phone skins</span></button>
+<button data-c="decorative-stickers" aria-label="Shop decorative stickers"><img src="https://images.unsplash.com/photo-1572375992501-4b0892d50c69?auto=format&amp;fit=crop&amp;w=300&amp;q=75" alt="Sticker pack" loading="lazy"><span>Sticker packs</span></button>
+</div>
+<button class="shop-link" data-c="phone-cases-covers">Shop protection</button>
+</article>
+<article class="shop-card">
+<h2>Great deals, every day</h2>
+<div class="shop-grid">
+<button data-c="bluetooth-earbuds" aria-label="Shop deals on earbuds"><img src="https://images.unsplash.com/photo-1590658268037-6bf12165a8df?auto=format&amp;fit=crop&amp;w=300&amp;q=75" alt="Earbuds deal" loading="lazy"><span>Up to 70% off</span></button>
+<button data-c="chargers-cables" aria-label="Shop deals on chargers"><img src="https://images.unsplash.com/photo-1615526675159-e248c3021d3f?auto=format&amp;fit=crop&amp;w=300&amp;q=75" alt="Wireless charger" loading="lazy"><span>Chargers</span></button>
+<button data-c="smartwatches" aria-label="Shop deals on smartwatches"><img src="https://images.unsplash.com/photo-1575311373937-040b8e1fd5b6?auto=format&amp;fit=crop&amp;w=300&amp;q=75" alt="Smart band" loading="lazy"><span>Wearables</span></button>
+<button data-c="decorative-stickers" aria-label="Shop deals on stickers"><img src="https://images.unsplash.com/photo-1626785774573-4b799315345d?auto=format&amp;fit=crop&amp;w=300&amp;q=75" alt="Sticker set" loading="lazy"><span>Under ₹299</span></button>
+</div>
+<button class="shop-link" data-c="all">See all deals</button>
+</article>
+</section>
 <main><div class="bar" id="cats"></div><div class="bar"><select id="sort"><option value="">Featured</option><option value="lo">Price: low to high</option><option value="hi">Price: high to low</option></select></div><div id="grid"></div></main>
 <footer>Sample website. No real orders or payments.</footer><dialog id="d"></dialog>
 <script>
@@ -149,11 +209,11 @@ function count(){$('#cartBtn').textContent=`Cart (${Object.values(cart).reduce((
 function show(h){$('#d').innerHTML=h+'<div class="row"><button data-x>Close</button></div>';if(!$('#d').open)$('#d').showModal()}
 function bag(){const k=Object.keys(cart).filter(i=>P[i]);let t=0;
  show('<h2>Your cart</h2>'+(k.map(i=>{t+=P[i].price*cart[i];return `<div class="row"><span>${P[i].name}<br>${rs(P[i].price)}</span><span><button data-m="${i}">−</button> ${cart[i]} <button data-a="${i}">+</button></span></div>`}).join('')+(k.length?`<div class="row"><b>Total ${rs(t)}</b><button data-co>Checkout</button></div>`:'<p>Cart is empty.</p>')))}
-document.onclick=e=>{const d=e.target.dataset,inCart=$('#d').open;
+document.onclick=e=>{const d=e.target.dataset,inCart=$('#d').open,category=e.target.closest('[data-c]')?.dataset.c;
  if(d.promoStep){showPromo(promoIndex+Number(d.promoStep));startPromo()}
  if('promoTo' in d){showPromo(Number(d.promoTo));startPromo()}
  if(d.promoCat){cat=d.promoCat;draw();$('#grid').scrollIntoView({behavior:reducedMotion.matches?'auto':'smooth'})}
- if(d.c){cat=d.c;draw()}
+ if(category){cat=category;draw();$('#grid').scrollIntoView({behavior:reducedMotion.matches?'auto':'smooth',block:'start'})}
  if(d.a){cart[d.a]=(cart[d.a]||0)+1;count();if(inCart)bag()}
  if(d.m){if(--cart[d.m]<1)delete cart[d.m];count();bag()}
  if(d.v){const p=P[d.v];show(`<img src="${src(p)}" alt=""><h2>${p.name}</h2><p>${p.desc}</p><p>${price(p)}</p><button data-a="${p.id}">Add to cart</button>`)}
