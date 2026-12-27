@@ -4,6 +4,24 @@
 header{position:sticky;top:0;z-index:2;background:#0a0f1c;color:#fff;display:flex;gap:12px;padding:12px 5%;align-items:center;flex-wrap:wrap}
 header b{margin-right:auto;font-size:20px}input,select,button{font:inherit;padding:9px 14px;border-radius:8px;border:1px solid #d1d5db}
 button{background:#4050e0;color:#fff;border:0;cursor:pointer}.hero{background:linear-gradient(120deg,#111827,#3341b8);color:#fff;padding:56px 5%}.hero h1{font-size:clamp(28px,5vw,46px)}
+.promo-carousel{position:relative;margin:20px 5% 0;border-radius:18px;overflow:hidden;color:#fff;background:#151b35}
+.promo-window{position:relative;min-height:280px}
+.promo-slide{position:absolute;inset:0;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:32px 7%;opacity:0;visibility:hidden;transition:opacity .55s ease,visibility .55s;background:linear-gradient(110deg,#111827,#3446bd)}
+.promo-slide.active{opacity:1;visibility:visible}
+.promo-slide:nth-child(2){background:linear-gradient(110deg,#162a3d,#087e8b)}
+.promo-slide:nth-child(3){background:linear-gradient(110deg,#301b45,#a13b66)}
+.promo-copy{position:relative;z-index:1;max-width:520px}
+.promo-label{display:inline-block;margin-bottom:8px;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#dbeafe}
+.promo-slide h2{font-size:clamp(25px,4vw,40px);line-height:1.1;margin-bottom:10px}
+.promo-slide p{margin-bottom:18px;color:#e5e7eb}
+.promo-slide img{width:min(38%,340px);height:210px;object-fit:cover;border-radius:14px;box-shadow:0 16px 36px #0005}
+.promo-controls{position:absolute;right:20px;bottom:16px;z-index:2;display:flex;align-items:center;gap:8px}
+.promo-controls button{padding:5px 11px;background:#ffffff26;border:1px solid #ffffff70;color:#fff}
+.promo-dots{display:flex;gap:6px}
+.promo-dots button{width:10px;height:10px;padding:0;border:0;border-radius:50%;font-size:0;background:#ffffff70}
+.promo-dots button[aria-current="true"]{background:#fff}
+@media(max-width:600px){.promo-window{min-height:300px}.promo-slide{padding:25px 22px 56px;gap:12px}.promo-slide img{width:36%;height:140px}.promo-slide p{font-size:14px}.promo-controls{right:14px;bottom:12px}}
+@media(prefers-reduced-motion:reduce){.promo-slide{transition:none}}
 main{padding:24px 5%}.bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}.bar button{background:#fff;color:#111827;border:1px solid #d1d5db}.bar button.on{background:#0a0f1c;color:#fff}
 #grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}.card{background:#fff;border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:8px}
 img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;background:#e5e7eb}.card img,.card h3{cursor:pointer}h3{font-size:15px}.card button{margin-top:auto}s{color:#6b7280;margin-left:6px}
@@ -11,6 +29,27 @@ dialog{border:0;border-radius:14px;padding:20px;width:min(440px,92vw);margin:aut
 .row{display:flex;justify-content:space-between;gap:8px;align-items:center;margin:10px 0}dialog input{width:100%;margin-top:8px}footer{text-align:center;padding:30px;color:#6b7280}
 </style></head><body>
 <header><b>NEXORA MOBILES</b><input id="q" placeholder="Search products"><button id="cartBtn">Cart (0)</button></header>
+<section class="promo-carousel" id="promoCarousel" aria-label="Featured promotions">
+<div class="promo-window" id="promoWindow" aria-live="polite">
+<article class="promo-slide active" aria-hidden="false">
+<div class="promo-copy"><span class="promo-label">Nexora audio days</span><h2>Find your sound. Feel every beat.</h2><p>Find great deals on earbuds and headphones for every playlist.</p><button data-promo-cat="bluetooth-earbuds">Shop earbuds</button></div>
+<img src="https://images.unsplash.com/photo-1606220588913-b3aacb4d2f46?auto=format&amp;fit=crop&amp;w=600&amp;q=75" alt="Wireless earbuds">
+</article>
+<article class="promo-slide" aria-hidden="true">
+<div class="promo-copy"><span class="promo-label">Turn up the good times</span><h2>Big sound, wherever you go.</h2><p>Bring home portable speakers with powerful sound and bold style.</p><button data-promo-cat="bluetooth-speakers">Shop speakers</button></div>
+<img src="https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?auto=format&amp;fit=crop&amp;w=600&amp;q=75" alt="Portable Bluetooth speaker">
+</article>
+<article class="promo-slide" aria-hidden="true">
+<div class="promo-copy"><span class="promo-label">Your next upgrade</span><h2>Smart picks. Better everyday.</h2><p>Discover smartphones built for your everyday.</p><button data-promo-cat="mobile-phones">Explore phones</button></div>
+<img src="https://images.unsplash.com/photo-1632661674596-df8be070a5c5?auto=format&amp;fit=crop&amp;w=600&amp;q=75" alt="Smartphone">
+</article>
+</div>
+<div class="promo-controls" aria-label="Promotion controls">
+<button type="button" data-promo-step="-1" aria-label="Previous promotion">‹</button>
+<div class="promo-dots" id="promoDots"></div>
+<button type="button" data-promo-step="1" aria-label="Next promotion">›</button>
+</div>
+</section>
 <section class="hero"><h1>Sound, style and smart tech</h1><p>Earbuds, headphones, smartwatches, phones and accessories.</p></section>
 <main><div class="bar" id="cats"></div><div class="bar"><select id="sort"><option value="">Featured</option><option value="lo">Price: low to high</option><option value="hi">Price: high to low</option></select></div><div id="grid"></div></main>
 <footer>Sample website. No real orders or payments.</footer><dialog id="d"></dialog>
@@ -19,6 +58,20 @@ const P=[{"id":0,"name":"boAt Airdopes 141 Bluetooth Earbuds","cat":"bluetooth-e
 const $=s=>document.querySelector(s),rs=n=>'₹'+n.toLocaleString('en-IN'),nice=s=>s.replace(/-/g,' ').replace(/\b\w/g,c=>c.toUpperCase());
 let cat='all',cart={};try{cart=JSON.parse(localStorage.cart||'{}')}catch(e){}
 const src=p=>`https://images.unsplash.com/${p.img}?auto=format&fit=crop&w=600&q=75`,price=p=>`<b>${rs(p.price)}</b>${p.mrp>p.price?`<s>${rs(p.mrp)}</s>`:''}`;
+const promoCarousel=$('#promoCarousel'),promoSlides=[...document.querySelectorAll('.promo-slide')],reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
+let promoIndex=0,promoTimer;
+function showPromo(index){
+ promoIndex=(index+promoSlides.length)%promoSlides.length;
+ promoSlides.forEach((slide,i)=>{const active=i===promoIndex;slide.classList.toggle('active',active);slide.setAttribute('aria-hidden',String(!active));});
+ [...$('#promoDots').children].forEach((dot,i)=>dot.setAttribute('aria-current',String(i===promoIndex)));
+}
+function stopPromo(){clearInterval(promoTimer);promoTimer=null}
+function startPromo(){stopPromo();if(!reducedMotion.matches&&!document.hidden)promoTimer=setInterval(()=>showPromo(promoIndex+1),5000)}
+$('#promoDots').innerHTML=promoSlides.map((_,i)=>`<button type="button" data-promo-to="${i}" aria-label="Show promotion ${i+1}" aria-current="${i===0}"></button>`).join('');
+promoCarousel.addEventListener('mouseenter',stopPromo);promoCarousel.addEventListener('mouseleave',startPromo);
+promoCarousel.addEventListener('focusin',stopPromo);promoCarousel.addEventListener('focusout',e=>{if(!promoCarousel.contains(e.relatedTarget))startPromo()});
+document.addEventListener('visibilitychange',startPromo);
+reducedMotion.addEventListener('change',startPromo);
 function draw(){
  let q=$('#q').value.toLowerCase(),l=P.filter(p=>(cat=='all'||p.cat==cat)&&p.name.toLowerCase().includes(q));
  if($('#sort').value)l.sort((a,b)=>($('#sort').value=='lo'?1:-1)*(a.price-b.price));
@@ -30,6 +83,9 @@ function show(h){$('#d').innerHTML=h+'<div class="row"><button data-x>Close</but
 function bag(){const k=Object.keys(cart).filter(i=>P[i]);let t=0;
  show('<h2>Your cart</h2>'+(k.map(i=>{t+=P[i].price*cart[i];return `<div class="row"><span>${P[i].name}<br>${rs(P[i].price)}</span><span><button data-m="${i}">−</button> ${cart[i]} <button data-a="${i}">+</button></span></div>`}).join('')+(k.length?`<div class="row"><b>Total ${rs(t)}</b><button data-co>Checkout</button></div>`:'<p>Cart is empty.</p>')))}
 document.onclick=e=>{const d=e.target.dataset,inCart=$('#d').open;
+ if(d.promoStep){showPromo(promoIndex+Number(d.promoStep));startPromo()}
+ if('promoTo' in d){showPromo(Number(d.promoTo));startPromo()}
+ if(d.promoCat){cat=d.promoCat;draw();$('#grid').scrollIntoView({behavior:reducedMotion.matches?'auto':'smooth'})}
  if(d.c){cat=d.c;draw()}
  if(d.a){cart[d.a]=(cart[d.a]||0)+1;count();if(inCart)bag()}
  if(d.m){if(--cart[d.m]<1)delete cart[d.m];count();bag()}
@@ -37,5 +93,5 @@ document.onclick=e=>{const d=e.target.dataset,inCart=$('#d').open;
  if('x' in d)$('#d').close();
  if('co' in d)$('#d').innerHTML='<form id="f"><h2>Checkout</h2><input required placeholder="Name"><input required pattern="[0-9]{10}" placeholder="10-digit mobile"><input required placeholder="Address"><div class="row"><button type="button" data-x>Cancel</button><button>Place demo order</button></div></form>'};
 document.onsubmit=e=>{e.preventDefault();cart={};count();show('<h2>Order placed</h2><p>This is a demo. No payment was taken.</p>')};
-$('#cartBtn').onclick=bag;$('#q').oninput=draw;$('#sort').onchange=draw;draw();
+$('#cartBtn').onclick=bag;$('#q').oninput=draw;$('#sort').onchange=draw;draw();startPromo();
 </script></body></html>
